@@ -613,3 +613,25 @@ a {
 .btn-line:hover {
   background: #05ad4a;
 }
+
+/* スマホ・タブレットでのトップ画像サイズ最適化 */
+@media (max-width: 768px) {
+  .hero {
+    padding: 36px 0 32px;
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  /* ヒーロー内やメインビジュアルとして入れた画像をスマホ向けにコンパクト化 */
+  .hero img,
+  .hero-visual img,
+  .hero-image img {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+}
