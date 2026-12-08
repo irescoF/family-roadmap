@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ファミリー・ロードマップ｜小4〜6年ママのための「これから」とヒントの場</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="ファミリー・ロードマップ トップ">
+        <span class="brand-main">ファミリー・ロードマップ</span>
+        <span class="brand-tag">今ご覧のWEBページ</span>
+      </a>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="#news">お知らせ</a>
+        <a href="#services">6つのメニュー</a>
+        <a href="#sakioya">先おや</a>
+        <a href="#contact">お問い合わせ</a>
+        <a href="#about-iresco">探究ラボ・運営</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. ファーストビュー -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-subcopy">小4〜6年ママのための「これから」とヒントの場</p>
+          <h1 class="hero-title">ちょっと先の道筋を、<br />あなたのペースでゆるく整理。</h1>
+          <p class="hero-desc">
+            「今の時代、うちの子どう応援しよう…」を、気軽に整理できることを目指したサイトです。フライングおやつ会（#先ゆくおやつ）や親子ナビのヒント、相談・掲示板などから、今の自分に合うペースでちょっと先の道筋をのぞいてみてください（その他、夫婦仲やスマホ依存などは個別相談で受け付けています。）。
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">6つのメニューを見る</a>
+            <a href="#sakioya" class="btn btn-secondary">#先ゆくおやつをのぞく</a>
+            <a href="#contact" class="btn btn-ghost">気軽に質問・連絡する</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="サイトのポイント">
+          <p class="card-eyebrow">FAMILY ROADMAP NOTE</p>
+          <h2>気負わず、自分のペースで。</h2>
+          <ul class="check-list">
+            <li><strong>メインは選択と道筋：</strong>学び・習い事・進路の整理</li>
+            <li><strong>その他は個別枠へ：</strong>夫婦仲やスマホ依存などの相談も対応</li>
+            <li><strong>ゆるやかなつながり：</strong>おやつ会・ヒント集・相談・掲示板</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. お知らせ（news.jsonから最新3件を表示＋履歴リンク） -->
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">NEWS</p>
+            <h2>お知らせ</h2>
+            <p class="section-lead">先おやの開催案内や、親子ナビのヒント・Q&amp;Aなどの新着情報です。</p>
+          </div>
+          <a href="news-archive.html" class="text-link">お知らせ一覧（履歴）を見る →</a>
+        </div>
+
+        <div id="latest-news-list" class="news-list" aria-live="polite">
+          <!-- JavaScriptでnews.jsonの最新3件を描画 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 共感ブロック -->
+    <section class="section">
+      <div class="container narrow">
+        <div class="empathy-box">
+          <p class="section-eyebrow">EVERYDAY MOMENTS</p>
+          <h2>高学年になって、こんな「ちょっとした心配」ありませんか？</h2>
+          <p>
+            習い事や塾の選び方、おうちでの声かけ、これからの選択肢など、正解がひとつじゃないからこそ迷いやすい時期。正解を押しつけたり、こうすべきと決めつけたりせず、今の気持ちを一緒に整理していく場です。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. サービス・コンテンツ（6つの柱） -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">SERVICES &amp; CONTENTS</p>
+            <h2>自分のペースで使える6つのメニュー</h2>
+            <p class="section-lead">まずは読む・のぞくことから、ゆっくり話したいときまで、今の気分に合わせて選べます。</p>
+          </div>
+        </div>
+
+        <div class="service-grid">
+          <article id="qa" class="service-card">
+            <span class="service-num">01</span>
+            <h3>Q&amp;A</h3>
+            <p>よくある相談やこれまでのやり取り・参加者の声をまとめています。まずは他のご家庭のリアルをのぞいてみたい方に。</p>
+            <a href="qa.html" class="card-link">Q&amp;Aページを見る →</a>
+          </article>
+
+          <article id="oyakonavi" class="service-card">
+            <span class="service-num">02</span>
+            <h3>親子ナビ</h3>
+            <p>家庭での対話や声かけ、学び・進路のヒントをいつでも見返せるまとめ・動画コンテンツです。</p>
+            <a href="oyako-navi.html" class="card-link">親子ナビページを見る →</a>
+          </article>
+
+          <article id="board" class="service-card">
+            <span class="service-num">03</span>
+            <h3>WEB掲示板</h3>
+            <p>テーマごとの話題やみんなの声を気軽に覗いたり、ちょっとした気持ちをシェアしたりできる場です。</p>
+            <a href="board.html" class="card-link">WEB掲示板ページを見る →</a>
+          </article>
+
+          <article id="sakioya" class="service-card service-card-highlight">
+            <span class="service-num">04</span>
+            <h3>先おや（#先ゆくおやつ）</h3>
+            <p>
+              おやつをつまみながら「ちょっと先のヒント」や「これから」を気軽にシェアするフライングおやつ会（毎月第1木曜 14:30〜16:00目安・パパも歓迎）。開催案内はこちらから（実際のやり取り・実績はQ&amp;Aページへ）。
+            </p>
+            <a href="#contact" class="card-link">開催案内・参加連絡へ →</a>
+          </article>
+
+          <article id="mail-consult" class="service-card">
+            <span class="service-num">05</span>
+            <h3>メール相談</h3>
+            <p>対面や通話に構えず、スキマ時間に文章でちょっと聞いてみたいときの窓口です。</p>
+            <!-- GoogleフォームURLが決まったらhrefを差し替えてください -->
+            <a href="#contact" class="card-link" data-form-placeholder="mail">メール相談フォームへ →</a>
+          </article>
+
+          <article id="private-consult" class="service-card">
+            <span class="service-num">06</span>
+            <h3>個別相談</h3>
+            <p>
+              対面とオンライン面談から選べます。子どもの進路・学び・選択の整理を軸に、夫婦仲やスマホ依存など、その他のご相談も個別面談で受け付けています。
+            </p>
+            <!-- ⑤とは別のGoogleフォーム予約URLが決まったらhrefを差し替えてください -->
+            <a href="#contact" class="card-link" data-form-placeholder="private">個別相談の予約フォームへ →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. お問い合わせ導線（電話受付あり・メール非公開） -->
+    <section id="contact" class="section">
+      <div class="container narrow">
+        <div class="contact-box">
+          <p class="section-eyebrow">CONTACT</p>
+          <h2>ちょっと聞きたいこと・ご連絡はこちら</h2>
+          <p>
+            「どの相談を選べばいいか迷う」「案内や掲載について連絡したい」といった一般的なご連絡はこちらからどうぞ。お電話でも受け付けています（電話番号を記載／メールアドレスは非公開）。
+          </p>
+          <div class="contact-meta">
+            <div class="phone-box">
+              <span class="phone-label">お電話でのお問い合わせ</span>
+              <!-- 実際の電話番号に書き換えてください -->
+              <a href="tel:098-866-8321" class="phone-number">098-866-8321</a>
+              <span class="phone-note">※メールアドレスは公開しておりません</span>
+            </div>
+            <div class="contact-actions">
+              <!-- Googleフォームのお問い合わせURLが決まったらhrefを差し替えてください -->
+              <a href="#contact" class="btn btn-primary" data-form-placeholder="contact">お問い合わせフォームへ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 運営団体・イレスコ探究ラボ・ナビゲーター紹介 -->
+    <section id="about-iresco" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">ABOUT &amp; LAB</p>
+            <h2>運営団体・イレスコ探究ラボ・ナビゲーターについて</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>運営とイレスコ探究ラボの関係</h3>
+            <p>
+              運営は<strong>NPO法人イレスコ</strong>（国際・グローバルな視点も大切にしながら、地域での学びや子育て・人材育成を支える法人）です。
+            </p>
+            <p>
+              <strong>イレスコ探究ラボ</strong>は、学校では扱いにくいけれど今の時代に大切な学びを育む場として、<strong>ロボットプログラミング／英検・英会話／世界のトビラ／人生設計／親子探究</strong>の5つのクラスを展開しています。
+            </p>
+            <p>
+              このサイトは入塾の営業や無理なご案内を目的としたものではありません。探究教室にどうしたらもっと生徒が集まるか、皆さんのリアルな感覚や本音からヒントをいただけたら嬉しいな、というちょっとした目当てを大切にしています。
+            </p>
+            <div class="link-pills">
+              <a href="https://saipon.jp/h/IRESCOlab/#ba_1339" target="_blank" rel="noopener noreferrer" class="pill-link">イレスコ探究ラボ案内</a>
+              <a href="https://sites.google.com/view/iresco-shindan" target="_blank" rel="noopener noreferrer" class="pill-link">3分無料診断</a>
+              <!-- アンケートフォームURLが決まったらhrefを差し替えてください -->
+              <a href="#contact" class="pill-link pill-link-accent" data-form-placeholder="survey">【ご協力歓迎】探究教室づくりのヒントアンケート</a>
+            </div>
+          </div>
+
+          <div class="about-card navigator-card">
+            <p class="navigator-role">ナビゲーター（NPO法人イレスコ 事務局長／探究プロダクト開発責任者）</p>
+            <h3>藤枝 雄治</h3>
+            <p>
+              教育・人材育成22年（約1,500名の子どもに関わった経験）や多様な現場歴に加え、探究・発達心理学・メンタルトレーナー・コーチング・哲学の知見、オルタナティブ教育への理解、シュノーケリングやカヤック等の体験学習の実践経験があります。
+            </p>
+            <p>
+              また、世帯経営ノートの実践や夫婦会議の継続、ファザリングジャパンの活動応援・親や父親についての研鑽、家庭内の多様な揺れや葛藤に寄り添ってきた経験から、決めつけない等身大の対話を大切にしています（ウチナームーク15年・二児の父）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. フッター -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">ファミリー・ロードマップ<span>（今ご覧のWEBページ）</span></p>
+        <p class="footer-desc">小4〜6年ママのための「これから」とヒントの場。運営：NPO法人イレスコ</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>メニュー・導線</h4>
+        <ul>
+          <li><a href="qa.html">Q&amp;A</a></li>
+          <li><a href="oyako-navi.html">親子ナビ</a></li>
+          <li><a href="board.html">WEB掲示板</a></li>
+          <li><a href="#sakioya">先おや（#先ゆくおやつ）</a></li>
+          <li><a href="#services">メール相談・個別相談</a></li>
+          <li><a href="news-archive.html">お知らせ履歴</a></li>
+          <li><a href="#contact">お問い合わせ・電話案内</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>ご案内・法人情報</h4>
+        <ul>
+          <li><a href="#about-iresco">イレスコ探究ラボ・ナビゲーター</a></li>
+          <li><a href="https://saipon.jp/h/fyw417/" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></li>
+          <li><a href="https://saipon.jp/h/IRESCO" target="_blank" rel="noopener noreferrer">NPO法人イレスコ（リンク集）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Copyright &copy; 2026 IRESCO. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
