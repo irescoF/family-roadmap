@@ -564,3 +564,51 @@ a {
     gap: 8px;
   }
 }
+
+/* 公式LINE 案内＆ボタン */
+.line-sub-note {
+  margin: 10px 0 4px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.line-inline-link {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #167a3b;
+}
+
+.line-inline-link:hover {
+  text-decoration: underline;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.line-contact-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.line-contact-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 340px;
+}
+
+.btn-line {
+  background: #06c755;
+  color: #ffffff;
+}
+
+.btn-line:hover {
+  background: #05ad4a;
+}
