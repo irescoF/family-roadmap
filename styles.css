@@ -635,3 +635,18 @@ a {
     border-radius: 16px;
   }
 }
+
+/* NPO法人イレスコ ロゴサイズ調整 */
+.corp-logo {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .corp-logo {
+    height: 36px;
+  }
+}
