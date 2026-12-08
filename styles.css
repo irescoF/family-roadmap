@@ -640,7 +640,7 @@ a {
 .corp-logo {
   display: block;
   width: auto;
-  height: 44px;
+  height: 200px;
   max-width: 100%;
   object-fit: contain;
 }
