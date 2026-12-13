@@ -650,3 +650,57 @@ a {
     height: 200px;
   }
 }
+
+/* qa.html 用の見え方調整（トップページとのバランス合わせ） */
+.page-intro {
+  padding: 20px 0 12px;
+}
+
+.page-intro .eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.page-intro h1 {
+  margin: 4px 0 8px;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.page-intro p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.qa-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+.qa-list .card h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.qa-list .card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.soft-cta {
+  margin-bottom: 28px;
+}
+
+.soft-cta h2 {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
+.soft-cta p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
