@@ -911,3 +911,22 @@ a {
   font-size: 0.8rem;
   opacity: 0.85;
 }
+
+.board-page {
+  font-size: 16px;
+  line-height: 1.7;
+  padding: 24px 0 56px;
+}
+
+.site-header .brand-main {
+  font-size: 16px;
+}
+
+.site-header .brand-tag {
+  font-size: 12px;
+}
+
+.site-header .global-nav {
+  font-size: 14px;
+  gap: 12px;
+}
