@@ -848,3 +848,17 @@ a {
   gap: 10px;
   flex-wrap: wrap;
 }
+
+/* ヘッダー内の文字サイズ微調整（bodyの24px基準に引っ張られないようにする） */
+.site-header .brand-main {
+  font-size: 16px;
+}
+
+.site-header .brand-tag {
+  font-size: 12px;
+}
+
+.site-header .global-nav {
+  font-size: 14px;
+  gap: 12px;
+}
