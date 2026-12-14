@@ -8,58 +8,76 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a href="./index.html" class="brand-main">ファミリー・ロードマップ</a>
-      <p class="brand-sub">NPO法人イレスコ｜小4〜6年の保護者向け「ゆるい対話」の場</p>
-      <nav class="main-nav">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <span class="brand-main">ファミリー・ロードマップ</span>
+        <span class="brand-tag">小4〜6年 保護者向け</span>
+      </a>
+      <nav class="global-nav">
         <a href="./index.html">トップへもどる</a>
         <a href="./qa.html">しつもん＆ヒント</a>
-        <a href="./index.html#sakioya">#先ゆくおやつ</a>
-        <a href="./index.html#contact">相談・お問い合わせ</a>
+        <a href="./oyako-navi.html">親子ナビ</a>
+        <a href="./board.html">掲示板</a>
+        <a href="./index.html#contact">相談・問合せ</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-intro">
-      <p class="eyebrow">QUESTIONS &amp; HINTS</p>
+  <main class="container narrow qa-page">
+    <section class="qa-hero">
+      <p class="section-eyebrow">QUESTIONS &amp; HINTS</p>
       <h1>しつもん＆ヒント</h1>
       <p>
         高学年になって出てくる「ちょっとした疑問」や、日々の関わり方のヒントをゆるくまとめていくページです（仮置き版）。
-        正解を決める場所ではなく、「こんな考え方もあるんだね」と肩の力を抜いてのぞける場にしています。
+        正解を決める場所ではなく、「こんな考え方もあるんだね」と肩の力を抜いてのぞける場にしています[cite: 5]。
       </p>
     </section>
 
-    <section class="qa-list">
-      <article class="card">
+    <div class="qa-search-box">
+      <label for="qa-search" class="qa-search-label">キーワードで探す（例：進路、友達、声かけ、習い事）</label>
+      <div class="qa-search-row">
+        <input
+          type="search"
+          id="qa-search"
+          class="qa-search-input"
+          placeholder="気になる言葉を入力..."
+          autocomplete="off"
+        />
+        <button type="button" id="qa-search-clear" class="qa-search-clear">クリア</button>
+      </div>
+      <p id="qa-search-status" class="qa-search-status" aria-live="polite"></p>
+    </div>
+
+    <section class="qa-cards" aria-label="しつもん＆ヒント一覧">
+      <article class="qa-card">
         <h2>Q. まだ受験や先の進路がはっきりしていなくても、のぞいていいですか？</h2>
         <p>
-          <strong>ヒント：</strong>もちろん大丈夫です。今すぐ何かを決めるためではなく、友達づきあいや習い事・塾の選び方、おうちでの声かけなど、身近な「これから」を少しずつ整理するための場です。
+          <strong>ヒント：</strong>もちろん大丈夫です。今すぐ何かを決めるためではなく、友達づきあいや習い事・塾の選び方、おうちでの声かけなど、身近な「これから」を少しずつ整理するための場です[cite: 5]。
         </p>
       </article>
 
-      <article class="card">
+      <article class="qa-card">
         <h2>Q. 友達づきあいや声かけで迷ったとき、どんな視点があるとラクになりますか？</h2>
         <p>
-          <strong>ヒント：</strong>「どうすべきか」を急いで決めるより、まずはお子さまの気持ちやご家庭のペースをそのまま言葉にしてみることから始めてみてください（仮置き文言・今後追記予定）。
+          <strong>ヒント：</strong>「どうすべきか」を急いで決めるより、まずはお子さまの気持ちやご家庭のペースをそのまま言葉にしてみることから始めてみてください（仮置き文言・今後追記予定）[cite: 5]。
         </p>
       </article>
 
-      <article class="card">
+      <article class="qa-card">
         <h2>Q. ここに載っていないことを聞いてみたいときはどうしたらいいですか？</h2>
         <p>
-          <strong>ヒント：</strong>#先ゆくおやつでおしゃべりしたり、お問い合わせフォーム・お電話・公式LINEから気軽に声をかけたりしてみてください。
+          <strong>ヒント：</strong>#先ゆくおやつでおしゃべりしたり、お問い合わせフォーム・お電話・公式LINEから気軽に声をかけたりしてみてください[cite: 5]。
         </p>
       </article>
     </section>
 
-    <section class="card soft-cta">
+    <section class="qa-cta-box">
       <h2>ひとりで抱え込まず、ゆるくつながりたいときは</h2>
       <p>
-        「ちょっと聞いてみたい」「雰囲気を知りたい」という段階でも大歓迎です。使いやすい窓口からお気軽にどうぞ。
+        「ちょっと聞いてみたい」「雰囲気を知りたい」という段階でも大歓迎です。使いやすい窓口からお気軽にどうぞ[cite: 5]。
       </p>
-      <div class="contact-actions">
-        <a href="./index.html#contact" class="btn">相談・お問い合わせへ</a>
+      <div class="qa-cta-actions">
+        <a href="./index.html#contact" class="btn btn-primary">相談・お問い合わせへ</a>
         <a href="https://lin.ee/VT8yOt5" target="_blank" rel="noopener noreferrer" class="btn btn-line">公式LINEで連絡する</a>
       </div>
     </section>
@@ -67,9 +85,48 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
-      <p><a href="./index.html">トップページへ戻る</a></p>
+      <div class="footer-bottom">
+        <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
+      </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const input = document.getElementById('qa-search');
+      const clearBtn = document.getElementById('qa-search-clear');
+      const status = document.getElementById('qa-search-status');
+      const cards = Array.from(document.querySelectorAll('.qa-cards .qa-card'));
+
+      function filterQa() {
+        const keyword = (input.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const isMatch = !keyword || text.includes(keyword);
+          card.style.display = isMatch ? '' : 'none';
+          if (isMatch) visibleCount++;
+        });
+
+        if (!keyword) {
+          status.textContent = `全${cards.length}件を表示中`;
+        } else if (visibleCount === 0) {
+          status.textContent = `「${input.value.trim()}」に一致する項目は見つかりませんでした（別の言葉でも試してみてください）。`;
+        } else {
+          status.textContent = `「${input.value.trim()}」で ${visibleCount}件 ヒットしました`;
+        }
+      }
+
+      input.addEventListener('input', filterQa);
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        filterQa();
+        input.focus();
+      });
+
+      filterQa();
+    })();
+  </script>
 </body>
 </html>
