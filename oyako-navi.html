@@ -1,13 +1,183 @@
-<!DOCTYPE html>
+oyako_navi_html = """<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>親子ナビ（ゆんたくナビ） | ファミリー・ロードマップ</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* 親子ナビ（oyako-navi.html）用の表示調整 */
+    .navi-page {
+      font-size: 16px;
+      line-height: 1.7;
+      padding: 36px 0 64px;
+    }
+
+    .navi-hero {
+      margin-bottom: 22px;
+    }
+
+    .navi-hero h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .navi-hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .navi-guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .navi-guide-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .navi-guide-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .navi-search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .navi-search-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .navi-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .navi-search-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .navi-search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+
+    .navi-search-clear {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .navi-search-status {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .navi-cards {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .navi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .navi-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .navi-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .navi-cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .navi-cta-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+
+    .navi-cta-box p {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .navi-cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
 </head>
 <body>
-  
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="brand-logo">
@@ -24,70 +194,158 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-intro">
-      <p class="eyebrow">OYAKO NAVI / YUNTAKU</p>
+  <main class="container narrow navi-page">
+    <section class="navi-hero">
+      <p class="section-eyebrow">OYAKO NAVI / YUNTAKU</p>
       <h1>親子ナビ（小学生親子のための ゆんたくナビ）</h1>
       <p>
         ゆるく話せて、そっと支える。学びと進路のヒントまとめです（仮置き版）。
-        家庭内の対話や学び・進路の選択肢、ちょっとした困りごとの整理を、動画やヒントメモで無理なく見返せるようにしていきます。
+        気になる言葉を検索しながら、無理のないペースでのぞいてみてください。
       </p>
     </section>
 
-    <section class="card">
+    <section class="navi-guide-card">
       <h2>このページの歩き方（仮置き）</h2>
       <p>
-        まずはWebサイトを拠点に、月1回ペース目安の動画配信とテーマごとのヒントを少しずつ育てていく予定です。
-        「今すぐ全部やる」ではなく、気になるテーマから気楽にのぞいてみてください。
+        Webサイトを拠点に、月1回ペース目安の動画配信とテーマごとのヒントを少しずつ育てていく予定です。
+        全18テーマを1枚ずつのカードにしているので、気になるキーワードでサッと探せます。
       </p>
     </section>
 
-    <section class="qa-list">
-      <article class="card">
-        <h2>テーマ1〜6（まずはここから・日常と学びの土台）</h2>
-        <p>
-          <strong>1.</strong> 「勉強のちょっと困った」に気づき、抱え込まないためのヒント<br />
-          <strong>2.</strong> 思春期が近づく前に知っておきたい心の距離と支え方<br />
-          <strong>3.</strong> 動画やゲーム、AIを「うち流」に楽しむゆんたく<br />
-          <strong>4.</strong> ちょっと先の進路・受験、知っておくと安心な話<br />
-          <strong>5.</strong> 答えを急がない問いかけ・聴くヒント<br />
-          <strong>6.</strong> 学年後半に向けて、学びのペースと苦手意識を整える
-        </p>
+    <div class="navi-search-box">
+      <label for="navi-search" class="navi-search-label">キーワードで探す（例：勉強、思春期、ゲーム、進路、夏休み、習い事）</label>
+      <div class="navi-search-row">
+        <input
+          type="search"
+          id="navi-search"
+          class="navi-search-input"
+          placeholder="気になる言葉を入力..."
+          autocomplete="off"
+        />
+        <button type="button" id="navi-search-clear" class="navi-search-clear">クリア</button>
+      </div>
+      <p id="navi-search-status" class="navi-search-status" aria-live="polite"></p>
+    </div>
+
+    <section class="navi-cards" aria-label="親子ナビ テーマ一覧">
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 01</span>
+        <h2>「勉強のちょっと困った」に気づき、抱え込まないためのヒント</h2>
+        <p>高学年で増える学習つまずきや宿題の悩みに対し、親が監督しすぎずペース調整や相談先へつなぐ視点を共有します。</p>
       </article>
 
-      <article class="card">
-        <h2>テーマ7〜12（習慣・自分らしさ・地域の選択肢）</h2>
-        <p>
-          <strong>7.</strong> 整理整頓と忘れ物を責めずに工夫するゆんたく<br />
-          <strong>8.</strong> 「うちらしさ」と「自分の好き・気持ち」を育てるゆんたく<br />
-          <strong>9.</strong> 「なんでできないの？」を減らす、脳の育ち・仕組みと関わり方<br />
-          <strong>10.</strong> 習い事やこれからを考える、選択肢のヒント<br />
-          <strong>11.</strong> 「働く」や「これから」を決めつけずに話すゆんたく<br />
-          <strong>12.</strong> 地域の学び場や制度・支援機関など、知っておくと安心な選択肢を整理
-        </p>
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 02</span>
+        <h2>思春期が近づく前に知っておきたい心の距離と支え方</h2>
+        <p>心の変化や距離感の揺れが表面化する高学年期に向け、親の戸惑いを和らげる関わり方のヒントを提示します。</p>
       </article>
 
-      <article class="card">
-        <h2>テーマ13〜18（探究の広がり・季節の節目・振り返り）</h2>
-        <p>
-          <strong>13.</strong> 子どもの「好き・気になる」と探究を広げる<br />
-          <strong>14.</strong> 「こんな世界もあるんだ！」を広げるゆんたく<br />
-          <strong>15.</strong> お盆・夏休みの振り返りと生活リズムの立て直しゆんたく<br />
-          <strong>16.</strong> 夏休みの探究・体験を「親の宿題」にしない工夫<br />
-          <strong>17.</strong> 新学期の「ゆんたく」はじめ<br />
-          <strong>18.</strong> 1年の変化と「ありがとう」を言葉にするゆんたく
-        </p>
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 03</span>
+        <h2>動画やゲーム、AIを「うち流」に楽しむゆんたく</h2>
+        <p>対立しがちなデジタル機器・AIについて、子どもの興味を聴きつつ家庭に合った距離感や工夫を共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 04</span>
+        <h2>ちょっと先の進路・受験、知っておくと安心な話</h2>
+        <p>高学年で関心が広がる進路・受験の基礎や選択肢をわかりやすく伝え、常設ヒントへもつなげていきます。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 05</span>
+        <h2>答えを急がない問いかけ・聴くヒント</h2>
+        <p>正論や指示を急がず、子どもの考えや気持ちを聴いて引き出す対話の基本を共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 06</span>
+        <h2>学年後半に向けて、学びのペースと苦手意識を整える</h2>
+        <p>苦手意識や焦りに寄り添いながら、学習習慣やペースを立て直すための現実的な工夫を紹介します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 07</span>
+        <h2>整理整頓と忘れ物を責めずに工夫するゆんたく</h2>
+        <p>親が先回りしすぎたり叱りすぎたりせず、置き場所や仕組みを一緒に工夫するヒントを共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 08</span>
+        <h2>「うちらしさ」と「自分の好き・気持ち」を育てるゆんたく</h2>
+        <p>周囲との比較が増える中でも、自分の気持ちや家庭ごとの心地よいペースを大切にする視点を届けます。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 09</span>
+        <h2>「なんでできないの？」を減らす、脳の育ち・仕組みと関わり方</h2>
+        <p>脳の育ち途中の働きを知り、切り替えや我慢の難しさを責めずに関わりへ活かすヒントを整理します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 10</span>
+        <h2>習い事やこれからを考える、選択肢のヒント</h2>
+        <p>習い事の継続・見直しや目標づくりの文脈の中で、英検などの選択肢もわかりやすく紹介します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 11</span>
+        <h2>「働く」や「これから」を決めつけずに話すゆんたく</h2>
+        <p>将来を枠にはめず、身近な仕事や暮らしの工夫から「働く」についてゆるく話すきっかけをつくります。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 12</span>
+        <h2>地域の学び場や制度・支援機関など、知っておくと安心な選択肢を整理</h2>
+        <p>那覇市・沖縄県内の相談先や学びの場・制度・支援機関をわかりやすく整理し、困ったときのつなぎに備えます。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 13</span>
+        <h2>子どもの「好き・気になる」と探究を広げる</h2>
+        <p>探究教室の面白さや日常の興味を拾い、家庭でできる小さな問いかけや観察・体験のヒントを共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 14</span>
+        <h2>「こんな世界もあるんだ！」を広げるゆんたく</h2>
+        <p>多様な生き方・文化・視野に触れるきっかけをつくり、身近な異文化や学びの話題も自然に織り交ぜます。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 15</span>
+        <h2>お盆・夏休みの振り返りと生活リズムの立て直しゆんたく</h2>
+        <p>長期休みや家族時間の振り返りとあわせ、早寝早起き朝ごはんなど生活リズムを無理なく戻す工夫を共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 16</span>
+        <h2>夏休みの探究・体験を「親の宿題」にしない工夫</h2>
+        <p>自由研究や調べ学習・体験を親が抱え込まず、子どもの興味を活かして楽しむ伴走のコツを共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 17</span>
+        <h2>新学期の「ゆんたく」はじめ</h2>
+        <p>環境変化のタイミングで気負わず話せる空気をつくる、日常の声かけや肩の力を抜く視点を共有します。</p>
+      </article>
+
+      <article class="navi-card">
+        <span class="theme-badge">テーマ 18</span>
+        <h2>1年の変化と「ありがとう」を言葉にするゆんたく</h2>
+        <p>一定期間の成長や気づきを振り返り、次へつながるヒントをまとめて共有する締めくくり・振り返り回です。</p>
       </article>
     </section>
 
-    <section class="card soft-cta">
+    <section class="navi-cta-box">
       <h2>おしゃべりや相談につなげたいときは</h2>
       <p>
-        「このテーマについて聞いてみたい」「うちの場合はどうかな？」と感じたら、#先ゆくおやつや相談窓口から気軽にお声がけください。
+        「このテーマについて聞いてみたい」「うちの場合はどうかな？」と感じたら、相談窓口や公式LINEから気軽にお声がけください。
       </p>
-      <div class="contact-actions">
-        <a href="./qa.html" class="btn">しつもん＆ヒントを見る</a>
-        <a href="./index.html#contact" class="btn">相談・お問い合わせへ</a>
+      <div class="navi-cta-actions">
+        <a href="./qa.html" class="btn btn-ghost">しつもん＆ヒントを見る</a>
+        <a href="./board.html" class="btn btn-ghost">掲示板（オプチャ）へ</a>
+        <a href="./index.html#contact" class="btn btn-primary">相談・お問い合わせへ</a>
         <a href="https://lin.ee/VT8yOt5" target="_blank" rel="noopener noreferrer" class="btn btn-line">公式LINEで連絡する</a>
       </div>
     </section>
@@ -95,9 +353,54 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
-      <p><a href="./index.html">トップページへ戻る</a></p>
+      <div class="footer-bottom">
+        <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
+      </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const input = document.getElementById('navi-search');
+      const clearBtn = document.getElementById('navi-search-clear');
+      const status = document.getElementById('navi-search-status');
+      const cards = Array.from(document.querySelectorAll('.navi-cards .navi-card'));
+
+      function filterNavi() {
+        const keyword = (input.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const isMatch = !keyword || text.includes(keyword);
+          card.style.display = isMatch ? '' : 'none';
+          if (isMatch) visibleCount++;
+        });
+
+        if (!keyword) {
+          status.textContent = `全${cards.length}テーマを表示中`;
+        } else if (visibleCount === 0) {
+          status.textContent = `「${input.value.trim()}」に一致するテーマは見つかりませんでした（別の言葉でも試してみてください）。`;
+        } else {
+          status.textContent = `「${input.value.trim()}」で ${visibleCount}テーマ ヒットしました`;
+        }
+      }
+
+      input.addEventListener('input', filterNavi);
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        filterNavi();
+        input.focus();
+      });
+
+      filterNavi();
+    })();
+  </script>
 </body>
 </html>
+"""
+
+with open("oyako-navi.html", "w", encoding="utf-8") as f:
+    f.write(oyako_navi_html.strip() + "\n")
+
+print("oyako-navi.html generated successfully.")
