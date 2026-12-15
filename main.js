@@ -2,39 +2,59 @@
 const FALLBACK_NEWS = [
   {
     id: "news-2026-12-eiken",
-    date: "2026.12",
-    category: "イベント",
-    title: "小学生のための「英検®デビュー」親子体験会を開催します",
-    summary: "親子でワクワク体験しながら、英語や学びの最初のハードルをゆるく下げられる体験イベントのご案内です。",
-    url: "news-archive.html"
+    date: "2026-12-09",
+    category: "お知らせ",
+    title: "小学生のための「英検®デビュー」親子体験フェスのご案内",
+    summary: "小4〜6年の親子で気軽に英語の世界を体験できるイベントです。気になる方は詳細をチェックしてみてください。",
+    url: "./eiken-chirashi2.png"
   }
 ];
+
+function normalizeNewsList(raw) {
+  const list = Array.isArray(raw)
+    ? raw
+    : Array.isArray(raw && raw.items)
+      ? raw.items
+      : [];
+
+  return list
+    .filter((item) => item && typeof item === "object")
+    .map((item) => ({
+      date: item.date || "",
+      category: item.category || item.tag || "お知らせ",
+      title: item.title || "",
+      summary: item.summary || item.description || item.body || "",
+      url: item.url || item.link || ""
+    }));
+}
 
 function renderLatestNews(items) {
   const container = document.getElementById("latest-news-list");
   if (!container) return;
 
-  // 先頭1件のみ表示（news.json の並び順を最新順にしておくと最新1件が表示されます）
-  const sourceList = Array.isArray(items) && items.length > 0 ? items : FALLBACK_NEWS;
+  const normalized = normalizeNewsList(items);
+  const sourceList = normalized.length > 0 ? normalized : FALLBACK_NEWS;
+  // 最新1件のみ表示
   const latestOne = sourceList.slice(0, 1);
 
   container.innerHTML = latestOne
     .map((item) => {
-      const targetUrl = escapeAttr(item.url || "news-archive.html");
-      const isExternalOrFile = /^(https?:\/\/|\.|\/)/i.test(String(item.url || "").trim());
+      const rawUrl = String(item.url || "").trim();
+      const safeUrl = escapeAttr(rawUrl || "news-archive.html");
+      const isExternalOrFile = /^(https?:\/\/|\.|\/)/i.test(rawUrl);
       const targetAttr = isExternalOrFile ? ' target="_blank" rel="noopener noreferrer"' : "";
 
       return `
-      <article class="news-item">
-        <span class="news-date">${escapeHtml(item.date)}</span>
-        <span class="news-badge">${escapeHtml(item.category)}</span>
-        <div>
-          <h3 class="news-title">${escapeHtml(item.title)}</h3>
-          <p class="news-summary">${escapeHtml(item.summary)}</p>
-        </div>
-        <a href="${targetUrl}"${targetAttr} class="news-link">詳しく見る →</a>
-      </article>
-    `;
+        <article class="news-item">
+          <span class="news-date">${escapeHtml(item.date)}</span>
+          <span class="news-badge">${escapeHtml(item.category)}</span>
+          <div>
+            <h3 class="news-title">${escapeHtml(item.title)}</h3>
+            <p class="news-summary">${escapeHtml(item.summary)}</p>
+          </div>
+          <a href="${safeUrl}"${targetAttr} class="news-link">詳しく見る →</a>
+        </article>
+      `;
     })
     .join("");
 }
@@ -63,10 +83,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       throw new Error(`HTTP ${response.status}`);
     }
     const data = await response.json();
-    const list = Array.isArray(data) ? data : Array.isArray(data && data.items) ? data.items : [];
-    renderLatestNews(list.length > 0 ? list : FALLBACK_NEWS);
+    renderLatestNews(data);
   } catch (error) {
-    // file:// で直接開いた場合や通信エラー時はフォールバックを表示
+    // file:// で開いた場合や通信エラー時はフォールバックを表示
     renderLatestNews(FALLBACK_NEWS);
   }
 });
