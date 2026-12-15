@@ -1,0 +1,443 @@
+news_archive_html = """<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お知らせ一覧（履歴） | ファミリー・ロードマップ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* お知らせ一覧（news-archive.html）用の表示調整 */
+    .archive-page {
+      font-size: 16px;
+      line-height: 1.7;
+      padding: 36px 0 64px;
+    }
+
+    .archive-hero {
+      margin-bottom: 22px;
+    }
+
+    .archive-hero h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .archive-hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .archive-filter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .archive-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .archive-search-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .archive-search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+
+    .archive-clear-btn {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .archive-tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .archive-tag-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .archive-tag-btn.active {
+      background: var(--accent-soft);
+      border-color: #b7ddd4;
+      color: var(--accent-dark);
+    }
+
+    .archive-status {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .archive-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .archive-card-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .archive-date {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .archive-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .archive-card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .archive-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .archive-card-link {
+      align-self: flex-start;
+      margin-top: 2px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .archive-card-link:hover {
+      text-decoration: underline;
+    }
+
+    .archive-cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .archive-cta-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+
+    .archive-cta-box p {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .archive-cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <span class="brand-main">ファミリー・ロードマップ</span>
+        <span class="brand-tag">小4〜6年 保護者向け</span>
+      </a>
+      <nav class="global-nav">
+        <a href="./index.html">トップへもどる</a>
+        <a href="./qa.html">しつもん＆ヒント</a>
+        <a href="./oyako-navi.html">親子ナビ</a>
+        <a href="./board.html">掲示板</a>
+        <a href="./index.html#contact">相談・問合せ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow archive-page">
+    <section class="archive-hero">
+      <p class="section-eyebrow">NEWS ARCHIVE</p>
+      <h1>お知らせ一覧（履歴）</h1>
+      <p>
+        これまでのご案内やイベント・親子ナビなどの更新履歴をまとめています。
+        気になるキーワードやカテゴリで絞り込んで見返すこともできます。
+      </p>
+    </section>
+
+    <section class="archive-filter-box" aria-label="お知らせの絞り込み">
+      <div class="archive-search-row">
+        <input
+          type="search"
+          id="archive-search"
+          class="archive-search-input"
+          placeholder="キーワードで探す（例：英検、おやつ、親子ナビ）..."
+          autocomplete="off"
+        />
+        <button type="button" id="archive-clear" class="archive-clear-btn">クリア</button>
+      </div>
+      <div class="archive-tag-row" id="archive-tags">
+        <button type="button" class="archive-tag-btn active" data-tag="all">すべて</button>
+      </div>
+      <p id="archive-status" class="archive-status" aria-live="polite"></p>
+    </section>
+
+    <section id="archive-list" class="archive-list" aria-live="polite">
+      <!-- news.json から全件描画（読み込み失敗時は初期表示） -->
+      <article class="archive-card" data-tag="イベント">
+        <div class="archive-card-meta">
+          <span class="archive-date">2026-12-09</span>
+          <span class="archive-badge">イベント</span>
+        </div>
+        <h2>小学生のための「英検®デビュー」親子体験フェスのご案内</h2>
+        <p>小4〜6年の親子で気軽に英語の世界を体験できるイベントです。気になる方は詳細をチェックしてみてください。</p>
+        <a href="./英検親子体験会チラシ2.png" target="_blank" rel="noopener noreferrer" class="archive-card-link">詳しく見る →</a>
+      </article>
+    </section>
+
+    <section class="archive-cta-box">
+      <h2>最新情報や個別のご相談はこちら</h2>
+      <p>
+        開催予定や新しいヒントの公開はトップページや公式LINEからもご案内しています。気になることがあればお気軽にどうぞ。
+      </p>
+      <div class="archive-cta-actions">
+        <a href="./index.html#news" class="btn btn-ghost">トップの最新ニュースへ</a>
+        <a href="./index.html#contact" class="btn btn-primary">相談・お問い合わせへ</a>
+        <a href="https://lin.ee/VT8yOt5" target="_blank" rel="noopener noreferrer" class="btn btn-line">公式LINEで連絡する</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const listEl = document.getElementById('archive-list');
+      const tagsEl = document.getElementById('archive-tags');
+      const searchInput = document.getElementById('archive-search');
+      const clearBtn = document.getElementById('archive-clear');
+      const statusEl = document.getElementById('archive-status');
+
+      let itemsData = [];
+      let activeTag = 'all';
+
+      const FALLBACK_ITEMS = [
+        {
+          date: '2026-12-09',
+          category: 'イベント',
+          title: '小学生のための「英検®デビュー」親子体験フェスのご案内',
+          summary: '小4〜6年の親子で気軽に英語の世界を体験できるイベントです。気になる方は詳細をチェックしてみてください。',
+          url: './英検親子体験会チラシ2.png'
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeItems(raw) {
+        const arr = Array.isArray(raw) ? raw : (Array.isArray(raw && raw.items) ? raw.items : []);
+        return arr.map((item) => ({
+          date: item.date || '',
+          category: item.category || item.tag || 'お知らせ',
+          title: item.title || '',
+          summary: item.summary || item.description || item.body || '',
+          url: item.url || item.link || ''
+        }));
+      }
+
+      function buildTagButtons(items) {
+        const categories = [];
+        items.forEach((item) => {
+          if (item.category && !categories.includes(item.category)) {
+            categories.push(item.category);
+          }
+        });
+
+        tagsEl.innerHTML = '';
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'archive-tag-btn' + (activeTag === 'all' ? ' active' : '');
+        allBtn.dataset.tag = 'all';
+        allBtn.textContent = 'すべて';
+        allBtn.addEventListener('click', () => {
+          activeTag = 'all';
+          updateActiveTagUI();
+          renderFiltered();
+        });
+        tagsEl.appendChild(allBtn);
+
+        categories.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'archive-tag-btn' + (activeTag === cat ? ' active' : '');
+          btn.dataset.tag = cat;
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeTag = cat;
+            updateActiveTagUI();
+            renderFiltered();
+          });
+          tagsEl.appendChild(btn);
+        });
+      }
+
+      function updateActiveTagUI() {
+        tagsEl.querySelectorAll('.archive-tag-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tag === activeTag);
+        });
+      }
+
+      function renderFiltered() {
+        const keyword = (searchInput.value || '').trim().toLowerCase();
+
+        const filtered = itemsData.filter((item) => {
+          const tagMatch = activeTag === 'all' || item.category === activeTag;
+          const haystack = `${item.date} ${item.category} ${item.title} ${item.summary}`.toLowerCase();
+          const textMatch = !keyword || haystack.includes(keyword);
+          return tagMatch && textMatch;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <article class="archive-card">
+              <p>条件に合うお知らせは見つかりませんでした。キーワードやカテゴリを変えて試してみてください。</p>
+            </article>
+          `;
+        } else {
+          listEl.innerHTML = filtered
+            .map((item) => {
+              const linkHtml = item.url
+                ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="archive-card-link">詳しく見る →</a>`
+                : '';
+              return `
+                <article class="archive-card">
+                  <div class="archive-card-meta">
+                    ${item.date ? `<span class="archive-date">${escapeHtml(item.date)}</span>` : ''}
+                    <span class="archive-badge">${escapeHtml(item.category)}</span>
+                  </div>
+                  <h2>${escapeHtml(item.title)}</h2>
+                  ${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ''}
+                  ${linkHtml}
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        const totalCount = itemsData.length;
+        if (!keyword && activeTag === 'all') {
+          statusEl.textContent = `全${totalCount}件のお知らせを表示中`;
+        } else {
+          statusEl.textContent = `${filtered.length}件表示中（全${totalCount}件中）`;
+        }
+      }
+
+      searchInput.addEventListener('input', renderFiltered);
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeTag = 'all';
+        updateActiveTagUI();
+        renderFiltered();
+        searchInput.focus();
+      });
+
+      fetch('./news.json')
+        .then((res) => {
+          if (!res.ok) throw new Error('news.json not found');
+          return res.json();
+        })
+        .then((data) => {
+          const parsed = normalizeItems(data);
+          itemsData = parsed.length > 0 ? parsed : FALLBACK_ITEMS;
+        })
+        .catch(() => {
+          itemsData = FALLBACK_ITEMS;
+        })
+        .finally(() => {
+          buildTagButtons(itemsData);
+          renderFiltered();
+        });
+    })();
+  </script>
+</body>
+</html>
+"""
+
+with open("news-archive.html", "w", encoding="utf-8") as f:
+    f.write(news_archive_html.strip() + "\n")
+
+print("news-archive.html created successfully.")
