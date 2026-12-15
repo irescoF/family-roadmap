@@ -7,7 +7,7 @@ const FALLBACK_NEWS = [
     title: "小学生のための「英検®デビュー」親子体験会を開催します",
     summary: "親子でワクワク体験しながら、英語や学びの最初のハードルをゆるく下げられる体験イベントのご案内です。",
     url: "#contact"
-    ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="news-link">詳しく見る →</a>` : ''}
+    <a href=url" target="_blank" rel="noopener noreferrer" class="news-link">詳しく見る →</a>
   },
   {
     id: "news-2026-12-sakioya",
