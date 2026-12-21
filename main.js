@@ -2,63 +2,52 @@
 const FALLBACK_NEWS = [
   {
     id: "news-2026-12-eiken",
-    date: "2026-12-09",
-    category: "お知らせ",
-    title: "小学生のための「英検®デビュー」親子体験フェスのご案内",
-    summary: "小4〜6年の親子で気軽に英語の世界を体験できるイベントです。気になる方は詳細をチェックしてみてください。",
-    url: "./eiken-chirashi2.png"
+    date: "2026.12",
+    category: "イベント",
+    title: "小学生のための「英検®デビュー」親子体験会を開催します",
+    summary: "親子でワクワク体験しながら、英語や学びの最初のハードルをゆるく下げられる体験イベントのご案内です。",
+    thumbnail: "./英検親子体験会チラシ2.png",
+    url: "news-archive.html"
   }
 ];
-
-function normalizeNewsList(raw) {
-  const list = Array.isArray(raw)
-    ? raw
-    : Array.isArray(raw && raw.items)
-      ? raw.items
-      : [];
-
-  return list
-    .filter((item) => item && typeof item === "object")
-    .map((item) => ({
-      date: item.date || "",
-      category: item.category || item.tag || "お知らせ",
-      title: item.title || "",
-      summary: item.summary || item.description || item.body || "",
-      url: item.url || item.link || ""
-    }));
-}
 
 function renderLatestNews(items) {
   const container = document.getElementById("latest-news-list");
   if (!container) return;
 
-  const normalized = normalizeNewsList(items);
-  const sourceList = normalized.length > 0 ? normalized : FALLBACK_NEWS;
-  // 最新1件のみ表示
+  const sourceList = Array.isArray(items) && items.length > 0 ? items : FALLBACK_NEWS;
   const latestOne = sourceList.slice(0, 1);
 
   container.innerHTML = latestOne
     .map((item) => {
-      const rawUrl = String(item.url || "").trim();
-      const safeUrl = escapeAttr(rawUrl || "news-archive.html");
-      const isExternalOrFile = /^(https?:\/\/|\.|\/)/i.test(rawUrl);
+      const targetUrl = escapeAttr(item.url || "news-archive.html");
+      const isExternalOrFile = /^(https?:\/\/|\.|\/)/i.test(String(item.url || "").trim());
       const targetAttr = isExternalOrFile ? ' target="_blank" rel="noopener noreferrer"' : "";
 
+      const thumbSrc = escapeAttr(item.thumbnail || "");
+      const thumbHtml = thumbSrc
+        ? `<a href="${targetUrl}"${targetAttr} class="news-thumb-link" aria-label="${escapeHtml(item.title)}の画像を開く">
+             <img src="${thumbSrc}" alt="${escapeHtml(item.title)}のサムネイル" class="news-thumb" loading="lazy">
+           </a>`
+        : "";
+
       return `
-        <article class="news-item">
+      <article class="news-item ${thumbSrc ? "has-thumb" : ""}">
+        ${thumbHtml}
+        <div class="news-meta">
           <span class="news-date">${escapeHtml(item.date)}</span>
           <span class="news-badge">${escapeHtml(item.category)}</span>
-          <div>
-            <h3 class="news-title">${escapeHtml(item.title)}</h3>
-            <p class="news-summary">${escapeHtml(item.summary)}</p>
-          </div>
-          <a href="${safeUrl}"${targetAttr} class="news-link">詳しく見る →</a>
-        </article>
-      `;
+        </div>
+        <div class="news-body">
+          <h3 class="news-title">${escapeHtml(item.title)}</h3>
+          <p class="news-summary">${escapeHtml(item.summary)}</p>
+        </div>
+        <a href="${targetUrl}"${targetAttr} class="news-link">詳しく見る →</a>
+      </article>
+    `;
     })
     .join("");
 }
-
 function escapeHtml(value = "") {
   return String(value)
     .replace(/&/g, "&amp;")
