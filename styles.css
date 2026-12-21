@@ -808,8 +808,8 @@ a {
   }
 
   .service-card .service-media {
-    max-width: 320px;
-    max-height: 156px;
+    max-width: 200px;
+    max-height: 100px;
   }
 
   .corp-logo {
