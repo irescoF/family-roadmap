@@ -6,7 +6,7 @@ const FALLBACK_NEWS = [
     category: "イベント",
     title: "小学生のための「英検®デビュー」親子体験会を開催します",
     summary: "親子でワクワク体験しながら、英語や学びの最初のハードルをゆるく下げられる体験イベントのご案内です。",
-    thumbnail: "./英検親子体験会チラシ2.png",
+    thumbnail: "./eiken-chirashi2.png",
     url: "news-archive.html"
   }
 ];
