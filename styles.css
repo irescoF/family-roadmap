@@ -760,19 +760,9 @@ a {
   }
 }
 
-/* ベース：スマホ最優先 */
-.site-main img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-.section {
-  padding: 40px 0;
-}
-
+/* ===== ヒーロー（スマホ最優先） ===== */
 .hero {
-  padding: 24px 0 20px;
+  padding: 24px 0 28px;
 }
 
 .hero-grid {
@@ -782,68 +772,125 @@ a {
   align-items: center;
 }
 
+.hero-subcopy {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hero-desc {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .hero-media {
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--border, #e5dfd5);
-  background: var(--surface-alt, #f3efe8);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
   aspect-ratio: 16 / 9;
-  max-height: 220px;
+  max-height: 210px;
 }
 
 .hero-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 25%;
 }
 
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* 法人ロゴ（運営・フッター側で控えめに表示） */
 .corp-logo {
+  display: block;
   width: auto;
-  height: 28px;
+  height: 32px;
+  max-width: 100%;
   object-fit: contain;
 }
 
+/* カード種別バッジ／枠線（スマホは細めで圧迫感を抑える） */
 .service-card {
-  padding: 16px 18px;
-  border-radius: 16px;
+  padding: 18px;
+  border-radius: var(--radius-md);
 }
 
 .service-card--community {
-  border-left: 3px solid var(--warm, #d97742);
+  border-left: 3px solid var(--warm);
 }
 
 .service-card--consult {
-  border-left: 3px solid var(--accent, #2c6e63);
+  border-left: 3px solid var(--accent);
 }
 
-/* PC・タブレット横向きで補完 */
+/* PC・タブレット（768px以上） */
 @media (min-width: 768px) {
-  .section {
-    padding: 64px 0;
-  }
-
   .hero {
-    padding: 40px 0 32px;
+    padding: 48px 0 44px;
   }
 
   .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 28px;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 24px;
+  }
+
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1 / span 2;
   }
 
   .hero-media {
+    grid-column: 2;
+    grid-row: 1;
     aspect-ratio: 16 / 10;
-    max-height: 380px;
+    max-height: 260px;
     border-radius: 20px;
   }
 
+  .hero-card {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 24px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+  }
+
   .corp-logo {
-    height: 34px;
+    height: 40px;
   }
 
   .service-card {
-    padding: 22px;
+    padding: 24px;
     transition: transform 0.18s ease, border-color 0.18s ease;
   }
 
