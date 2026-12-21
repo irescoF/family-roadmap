@@ -3,6 +3,18 @@
     "id": "news-2026-12-kotoba-yokoku",
     "date": "2026.12",
     "category": "予告",
+    "title": "テスト",
+    "summary": "テスト",
+    "url": "news-archive.html"
+  }
+]
+
+
+[
+  {
+    "id": "news-2026-12-kotoba-yokoku",
+    "date": "2026.12",
+    "category": "予告",
     "title": "【予告】放課後子ども教室「ワタシのコトバ探究教室」（調整中）",
     "summary": "小4〜6年向けの探究教室の予告です。日程や実施校は確定次第お知らせします。",
     "url": "news-archive.html"
