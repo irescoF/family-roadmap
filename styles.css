@@ -898,4 +898,36 @@ a {
     transform: translateY(-2px);
     border-color: #cfc6b8;
   }
+
+  
+}
+.news-item.has-thumb {
+  grid-template-columns: 96px auto 1fr auto;
+}
+
+.news-thumb-link {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.news-thumb {
+  display: block;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+@media (max-width: 900px) {
+  .news-item.has-thumb {
+    grid-template-columns: 1fr;
+  }
+
+  .news-thumb {
+    width: 100%;
+    height: 150px;
+  }
 }
