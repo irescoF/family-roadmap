@@ -930,3 +930,17 @@ a {
   font-size: 14px;
   gap: 12px;
 }
+
+/* トップ／ヒーロー画像のPC表示サイズ調整 */
+.hero img,
+.hero-visual img,
+.hero-image img,
+.hero-media img {
+  display: block;
+  width: 100%;
+  max-width: 960px; /* 横幅が広がりすぎるのを防止 */
+  max-height: 420px; /* PCでの縦長表示を防止（360〜480px程度で調整） */
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: var(--radius-lg, 16px);
+}
