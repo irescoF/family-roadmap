@@ -957,3 +957,33 @@ a {
   flex-wrap: wrap;
   align-items: center;
 }
+
+.service-media {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  aspect-ratio: 16 / 9;
+  max-height: 132px; /* 150pxより少し抑えてカード内の圧迫感を減らす */
+}
+
+.service-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .service-media {
+    max-height: 156px;
+  }
+}
