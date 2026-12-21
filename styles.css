@@ -931,3 +931,29 @@ a {
     height: 150px;
   }
 }
+
+
+.service-media {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  aspect-ratio: 16 / 9;
+  max-height: 150px;
+}
+
+.service-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* チラシ上部のタイトル〜おやつ写真を優先して見せる */
+  object-position: center 18%;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
