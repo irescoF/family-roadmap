@@ -11,20 +11,33 @@ const FALLBACK_NEWS = [
   }
 ];
 
+function normalizeNewsItems(raw) {
+  const list = Array.isArray(raw)
+    ? raw
+    : Array.isArray(raw && raw.items)
+      ? raw.items
+      : [];
+
+  return list.filter((item) => item && typeof item === "object");
+}
+
 function renderLatestNews(items) {
   const container = document.getElementById("latest-news-list");
   if (!container) return;
 
-  const sourceList = Array.isArray(items) && items.length > 0 ? items : FALLBACK_NEWS;
+  const normalized = normalizeNewsItems(items);
+  const sourceList = normalized.length > 0 ? normalized : FALLBACK_NEWS;
   const latestOne = sourceList.slice(0, 1);
 
   container.innerHTML = latestOne
     .map((item) => {
-      const targetUrl = escapeAttr(item.url || "news-archive.html");
-      const isExternalOrFile = /^(https?:\/\/|\.|\/)/i.test(String(item.url || "").trim());
+      const rawUrl = String(item.url || "news-archive.html").trim();
+      const targetUrl = escapeAttr(rawUrl);
+      const isExternalOrFile = /^(https?:\/\/|\.|\/)/i.test(rawUrl);
       const targetAttr = isExternalOrFile ? ' target="_blank" rel="noopener noreferrer"' : "";
 
-      const thumbSrc = escapeAttr(item.thumbnail || "");
+      const rawThumb = String(item.thumbnail || "").trim();
+      const thumbSrc = rawThumb ? escapeAttr(rawThumb) : "";
       const thumbHtml = thumbSrc
         ? `<a href="${targetUrl}"${targetAttr} class="news-thumb-link" aria-label="${escapeHtml(item.title)}の画像を開く">
              <img src="${thumbSrc}" alt="${escapeHtml(item.title)}のサムネイル" class="news-thumb" loading="lazy">
@@ -35,12 +48,12 @@ function renderLatestNews(items) {
       <article class="news-item ${thumbSrc ? "has-thumb" : ""}">
         ${thumbHtml}
         <div class="news-meta">
-          <span class="news-date">${escapeHtml(item.date)}</span>
-          <span class="news-badge">${escapeHtml(item.category)}</span>
+          <span class="news-date">${escapeHtml(item.date || "")}</span>
+          <span class="news-badge">${escapeHtml(item.category || "お知らせ")}</span>
         </div>
         <div class="news-body">
-          <h3 class="news-title">${escapeHtml(item.title)}</h3>
-          <p class="news-summary">${escapeHtml(item.summary)}</p>
+          <h3 class="news-title">${escapeHtml(item.title || "")}</h3>
+          <p class="news-summary">${escapeHtml(item.summary || "")}</p>
         </div>
         <a href="${targetUrl}"${targetAttr} class="news-link">詳しく見る →</a>
       </article>
@@ -48,6 +61,7 @@ function renderLatestNews(items) {
     })
     .join("");
 }
+
 function escapeHtml(value = "") {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -62,7 +76,7 @@ function escapeAttr(value = "") {
   if (/^(https?:\/\/|\/|#|\.|mailto:|tel:)/i.test(trimmed)) {
     return escapeHtml(trimmed);
   }
-  return "#";
+  return "news-archive.html";
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -74,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const data = await response.json();
     renderLatestNews(data);
   } catch (error) {
-    // file:// で開いた場合や通信エラー時はフォールバックを表示
+    console.warn("news.json の読み込みに失敗したためフォールバックを表示します:", error);
     renderLatestNews(FALLBACK_NEWS);
   }
 });
