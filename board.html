@@ -6,97 +6,80 @@
   <title>ゆんたく掲示板（LINEオープンチャット案内） | ファミリー・ロードマップ</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* 掲示板ページ（board.html）用のレイアウト補助 */
     .board-hero {
-      padding: 24px 0 14px;
-    }
-
-    .board-hero .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
+      padding: 24px 0 12px;
     }
 
     .board-hero h1 {
-      margin: 4px 0 10px;
-      font-size: 1.4rem;
+      margin: 4px 0 8px;
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
       line-height: 1.35;
     }
 
-    .board-hero p {
+    .board-hero p,
+    .board-section .lead-note {
       margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.7;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .board-banner {
+      margin: 14px 0 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .board-banner img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 280px;
+      object-fit: cover;
     }
 
     .board-section {
-      margin: 16px 0 22px;
+      margin: 16px 0 20px;
     }
 
     .board-section h2 {
       margin: 0 0 10px;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       line-height: 1.4;
     }
 
-    .board-section .lead-note {
-      margin: 0 0 12px;
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
-
-    .rule-list {
-      margin: 0;
-      padding-left: 1.2rem;
+    .rule-compact {
+      margin: 8px 0 0;
+      padding-left: 1.15rem;
       display: grid;
-      gap: 10px;
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
-
-    .rule-list li strong {
-      display: block;
-      margin-bottom: 2px;
+      gap: 6px;
+      font-size: 0.89rem;
+      line-height: 1.6;
     }
 
     .rule-footnote {
-      margin: 12px 0 0;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      opacity: 0.85;
-    }
-
-    .example-grid {
-      display: grid;
-      gap: 12px;
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
     }
 
     .example-card {
-      padding: 14px 16px;
+      margin-top: 10px;
+      padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .example-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.06);
-      margin-bottom: 6px;
-    }
-
-    .example-text {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.65;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.6;
     }
 
     .room-grid {
       display: grid;
       gap: 14px;
+      margin-top: 12px;
     }
 
     .room-card {
@@ -105,19 +88,31 @@
       gap: 8px;
     }
 
-    .room-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+    .room-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 170px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .room-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .room-type-badge {
+      align-self: flex-start;
       font-size: 0.76rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.07);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
     }
 
     .room-card h3 {
@@ -129,45 +124,23 @@
     .room-card p {
       margin: 0;
       font-size: 0.89rem;
-      line-height: 1.65;
-    }
-
-    .room-meta {
-      font-size: 0.8rem;
-      line-height: 1.55;
-      opacity: 0.85;
+      line-height: 1.6;
+      color: var(--ink-muted);
     }
 
     .room-link-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       align-self: flex-start;
-      margin-top: 4px;
-      padding: 9px 14px;
+      margin-top: auto;
+      padding: 8px 14px;
       border-radius: 999px;
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: 1px solid currentColor;
-    }
-
-    .note-box {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px dashed rgba(0, 0, 0, 0.18);
       font-size: 0.86rem;
-      line-height: 1.65;
-    }
-
-    .note-box pre {
-      margin: 8px 0 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-family: inherit;
-      font-size: 0.85rem;
-      line-height: 1.6;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
     }
 
     .soft-cta {
@@ -183,6 +156,7 @@
       font-size: 0.9rem;
       line-height: 1.65;
       margin: 0 0 12px;
+      color: var(--ink-muted);
     }
 
     @media (min-width: 640px) {
@@ -200,180 +174,88 @@
         <span class="brand-tag">小4〜6年 保護者向け</span>
       </a>
       <nav class="global-nav">
-        
         <a href="./qa.html">しつもん＆ヒント</a>
         <a href="./oyako-navi.html">親子ナビ</a>
-        
         <a href="./index.html#contact">相談・問合せ</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 1. 導入・目的と意図 -->
+  <main class="container narrow board-page">
+    <!-- 1. 導入＋ヒーロー下ミニバナー -->
     <section class="board-hero">
-      <p class="eyebrow">OPENCHAT BOARD</p>
-      <h1>掲示板（LINEオープンチャット）</h1>
-      <p>
-        高学年になって出てくる「ちょっとした心配」や「これから」の気づきを、気負わず持ち寄れるLINEオープンチャットへのご案内ページです。<BR>
-        正解を決める場所ではなく、それぞれのペースや視点をゆるく分け合いながら、「見るだけ」でも心地よく過ごせる場を目指しています。
-      </p>
+      <p class="section-eyebrow">OPENCHAT BOARD</p>
+      <h1>ゆんたく掲示板（LINEオープンチャット）</h1>
+      <p>URLは準備でき次第差し替えます。</p>
     </section>
 
-    <section class="card board-section">
-      <h2>この掲示板（オプチャ）の目的・意図</h2>
-      <p class="lead-note">
-        家庭ごとの暮らし方や子どもの成長ペースはさまざまです。「こうすべき」と型にはめるのではなく、他のご家庭の工夫や視点に触れたり、今の気持ちをそっと言葉にしたりするきっかけとして活用してください。
-      </p>
-      <p class="lead-note">
-        また、その日の気分や目的に合わせて使い分けられるよう、<strong>「意見・シェア専用（質問NG）」</strong>と<strong>「返答は期待しない質問OK」</strong>のスタイルを用意しています。運営（NPO法人イレスコ）からも必要に応じて声をかけますが、すべての投稿にすぐお返事できない場合もありますので、あらかじめご了承ください。
-      </p>
-    </section>
+    <div class="board-banner">
+      <img
+        src="./board-hero-banner.jpg"
+        alt="ゆんたく掲示板 LINEオープンチャット案内。ゆる質問OK・のぞくだけ歓迎。小4〜6年のちょっとした気になることを気軽に共有、答えを急がない・返答は期待しないゆる質問OK、見るだけ（ROM）の参加も大歓迎。"
+      />
+    </div>
 
-    <!-- 2. おやくそく -->
+    <!-- 2. 2つの部屋（初期は質問OKのみ） -->
     <section class="card board-section">
-      <h2>みんなで気持ちよく過ごすための「おやくそく」</h2>
-      <p class="lead-note">
-        各オープンチャットの「ノート」にも同じ内容を掲載しています。参加前にさっと目を通してみてください。
-      </p>
-      <ul class="rule-list">
-        <li>
-          <strong>おたがいを尊重し、否定や批判はしない</strong>
-          家庭ごとのペースや考え方はさまざまです。「うちはこうしているよ」「こういう見方もあるね」と、やわらかく受け止め合いましょう。
-        </li>
-        <li>
-          <strong>「正解」や「こうすべき」の押しつけはNG</strong>
-          ヒントを共有するときも、押しつけがましくならないよう心がけましょう。
-        </li>
-        <li>
-          <strong>秘密はここだけに（プライバシー配慮）</strong>
-          チャット内で話された他の方のエピソードや家庭の事情、個人情報は、許可なく外部へ持ち出さないようにお願いします。
-        </li>
-        <li>
-          <strong>個人情報や連絡先の書き込みに注意</strong>
-          氏名・住所・連絡先や、学校・クラスが特定されすぎる情報は書き込まないようにしましょう。
-        </li>
-        <li>
-          <strong>営業・勧誘・無関係な宣伝は控える</strong>
-          営利目的の案内や勧誘、無関係な外部リンクの投稿はご遠慮ください。
-        </li>
-        <li>
-          <strong>「見るだけ」も大歓迎！</strong>
-          発言しなくても、他の人の声やヒントを読んで「ふむふむ」と思うだけでもOKです。無理のないペースでどうぞ。
-        </li>
-      </ul>
-      <p class="rule-footnote">
-        ※不適切な投稿やルールから大きく外れる内容が見られた場合は、運営（NPO法人イレスコ）の判断で削除や対応を行うことがあります。
-      </p>
-    </section>
-
-    <!-- 3. 投稿例 -->
-    <section class="card board-section">
-      <h2>投稿例（こんな感じでゆるくどうぞ）</h2>
-      <p class="lead-note">
-        うまくまとめようとしなくても大丈夫です。それぞれの部屋に合った書き方のイメージはこちらです。
-      </p>
-      <div class="example-grid">
-        <div class="example-card">
-          <span class="example-tag">意見・シェア専用（質問NG）の例</span>
-          <p class="example-text">
-            「うちは習い事を見直すとき、子どもと『今の週の余白』を一緒に書き出してみました。正解じゃないけれど、親子で話すきっかけにはなった気がします。」
-          </p>
-        </div>
-        <div class="example-card">
-          <span class="example-tag">返答は期待しない質問OKの例</span>
-          <p class="example-text">
-            「お返事が来なくてもメモとして置いておきます！高学年の声かけ、つい先回りして言いがちなので、みなさんが気をつけていることがあればいつか読みたいです。」
-          </p>
-        </div>
-        <div class="example-card">
-          <span class="example-tag">見るだけ（ROM）派の気持ち</span>
-          <p class="example-text">
-            「まだ発言はしていませんが、他の方の視点を読むだけで『うちだけじゃないんだな』と肩の力が抜けています！」
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. テーマ別オープンチャット一覧 -->
-    <section class="card board-section">
-      <h2>テーマ別オープンチャット一覧</h2>
-      <p class="lead-note">
-        気になるテーマの部屋からご参加ください。各オプチャのURLは作成後に順次差し替えます（<code>#</code> は仮リンクです）。
-      </p>
+      <h2>テーマ別の部屋（初期2部屋・ゆる質問OK）</h2>
 
       <div class="room-grid">
         <article class="card room-card">
-          <div class="room-badge-row">
-            <span class="room-type-badge">意見・シェア専用（質問NG）</span>
+          <div class="room-media">
+            <img
+              src="./board-room-career.jpg"
+              alt="① 習い事・塾・これからの選択肢。ゆる質問・のぞくだけOK。迷いや工夫を気楽に持ち寄る部屋。習い事や塾の選び方・見直しのヒント、先のペースの探究、返答は期待しないゆる質問OK。"
+              loading="lazy"
+            />
           </div>
-          <h3>① 友達づきあい・おうちでの声かけ（意見シェア）</h3>
-          <p>
-            友達との関係や家庭での声かけについて、「うちはこうしている」「こんな工夫がある」という意見や気づきをそっと置く部屋です。
-          </p>
-          <p class="room-meta">ルール：質問は控え、意見・シェア中心でどうぞ（お返事不要）。</p>
+          <span class="room-type-badge">ゆる質問OK</span>
+          <h3>① 習い事・塾・これからの選択肢</h3>
           <a href="#" class="room-link-btn" aria-disabled="true">オプチャを開く（準備中） →</a>
         </article>
 
         <article class="card room-card">
-          <div class="room-badge-row">
-            <span class="room-type-badge">返答は期待しない質問OK</span>
-          </div>
-          <h3>② 友達づきあい・おうちでの声かけ（ゆる質問）</h3>
-          <p>
-            「ちょっと聞いてみたい」「みんなはどう感じてる？」という問いを気楽に置ける部屋です。お返事がなくてもOKという前提でどうぞ。
-          </p>
-          <p class="room-meta">ルール：質問OK／返答は期待せず、気づきが集まったらラッキーな場。</p>
-          <a href="#" class="room-link-btn" aria-disabled="true">オプチャを開く（準備中） →</a>
-        </article>
-
-        <article class="card room-card">
-          <div class="room-badge-row">
-            <span class="room-type-badge">意見・シェア専用（質問NG）</span>
-          </div>
-          <h3>③ 習い事・塾・これからの選択肢（意見シェア）</h3>
-          <p>
-            習い事や塾の選び方、これからの道筋・学びの選択肢についての考えや体験談をゆるく持ち寄る部屋です。
-          </p>
-          <p class="room-meta">ルール：質問は控え、それぞれの視点や工夫をシェアする場。</p>
-          <a href="#" class="room-link-btn" aria-disabled="true">オプチャを開く（準備中） →</a>
-        </article>
-
-        <article class="card room-card">
-          <div class="room-badge-row">
-            <span class="room-type-badge">返答は期待しない質問OK</span>
-          </div>
-          <h3>④ 習い事・塾・これからの選択肢（ゆる質問）</h3>
-          <p>
-            迷っていることや気になっているテーマを、答えを急がずに投げかけられる部屋です。見るだけの参加も歓迎です。
-          </p>
-          <p class="room-meta">ルール：質問OK／運営からの即レスや全員からの返信は前提としない場。</p>
+          <span class="room-type-badge">ゆる質問OK</span>
+          <h3>② 動画・スマホや生活リズムとのつきあい方</h3>
+          <p>「うち流」の画面時間や声かけ、切り替えの工夫を気軽に共有できる部屋です。</p>
           <a href="#" class="room-link-btn" aria-disabled="true">オプチャを開く（準備中） →</a>
         </article>
       </div>
     </section>
 
-   
-
-    <!-- 6. 相談・おやつ会への導線 -->
-    <section class="card soft-cta">
-      <h2>落ち着いて話したいときや、直接つながりたいときは</h2>
-      <p>
-        チャットではなく少人数でおしゃべりしたいときや、個別に相談したいときは、「#先ゆくおやつ」や各種窓口もご利用いただけます。
+    <!-- 3. 最低限のおやくそく＆投稿例 -->
+    <section class="card board-section">
+      <h2>おやくそく</h2>
+      <ul class="rule-compact">
+        <li>否定や「こうすべき」の押しつけはしない</li>
+        <li>個人情報・学校やクラスが特定される情報は書かない</li>
+        <li>チャット内の話や営業・勧誘の持ち出しは控える</li>
+      </ul>
+      <div class="example-card">
+        <strong>投稿例：</strong>「返事なくてもメモとして置きます！動画時間の切り上げ、みなさんはどう声をかけていますか？」
+      </div>
+      <p class="rule-footnote">
+        ※ルールから大きく外れる投稿は、運営（NPO法人イレスコ）の判断で削除・対応する場合があります。
       </p>
-      <div class="contact-actions">
-        <a href="./qa.html" class="btn">しつもん＆ヒントを見る</a>
-        <a href="./oyako-navi.html" class="btn">親子ナビを見る</a>
-        <a href="./index.html#sakioya" class="btn">#先ゆくおやつへ</a>
-        <a href="./index.html#contact" class="btn">相談・お問い合わせへ</a>
+    </section>
+
+    <!-- 4. 相談・おやつ会への導線 -->
+    <section class="card soft-cta">
+      <h2>ちゃんと話したいときは</h2>
+      <div class="qa-cta-actions">
+        <a href="./index.html#sakioya" class="btn btn-secondary">#先ゆくおやつへ</a>
+        <a href="./index.html#contact" class="btn btn-primary">相談・お問い合わせへ</a>
+        <a href="https://lin.ee/VT8yOt5" target="_blank" rel="noopener noreferrer" class="btn btn-line">公式LINE</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
-      <p><a href="./index.html">トップページへ戻る</a></p>
+      <div class="footer-bottom">
+        <p>運営：NPO法人イレスコ｜ファミリー・ロードマップ</p>
+        <p><a href="./index.html">トップページへ戻る</a></p>
+      </div>
     </div>
   </footer>
 </body>
