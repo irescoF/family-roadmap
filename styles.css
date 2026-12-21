@@ -828,146 +828,19 @@ a {
   box-shadow: var(--shadow);
 }
 
-/* 法人ロゴ（運営・フッター側で控えめに表示） */
-.corp-logo {
-  display: block;
-  width: auto;
-  height: 32px;
-  max-width: 100%;
-  object-fit: contain;
-}
 
-/* カード種別バッジ／枠線（スマホは細めで圧迫感を抑える） */
-.service-card {
-  padding: 18px;
-  border-radius: var(--radius-md);
-}
-
-.service-card--community {
-  border-left: 3px solid var(--warm);
-}
-
-.service-card--consult {
-  border-left: 3px solid var(--accent);
-}
-
-/* PC・タブレット（768px以上） */
-@media (min-width: 768px) {
-  .hero {
-    padding: 48px 0 44px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1.25fr 0.9fr;
-    gap: 24px;
-  }
-
-  .hero-copy {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
-  .hero-media {
-    grid-column: 2;
-    grid-row: 1;
-    aspect-ratio: 16 / 10;
-    max-height: 260px;
-    border-radius: 20px;
-  }
-
-  .hero-card {
-    grid-column: 2;
-    grid-row: 2;
-    padding: 24px;
-  }
-
-  .hero-title {
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
-  }
-
-  .corp-logo {
-    height: 40px;
-  }
-
-  .service-card {
-    padding: 24px;
-    transition: transform 0.18s ease, border-color 0.18s ease;
-  }
-
-  .service-card:hover {
-    transform: translateY(-2px);
-    border-color: #cfc6b8;
-  }
-
-  
-}
-.news-item.has-thumb {
-  grid-template-columns: 96px auto 1fr auto;
-}
-
-.news-thumb-link {
-  display: block;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-}
-
-.news-thumb {
-  display: block;
-  width: 96px;
-  height: 72px;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-@media (max-width: 900px) {
-  .news-item.has-thumb {
-    grid-template-columns: 1fr;
-  }
-
-  .news-thumb {
-    width: 100%;
-    height: 150px;
-  }
-}
-
-
-.service-media {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  aspect-ratio: 16 / 9;
-  max-height: 150px;
-}
-
-.service-thumb {
-  display: block;
+.service-card .service-media {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* チラシ上部のタイトル〜おやつ写真を優先して見せる */
-  object-position: center 18%;
-}
-
-.card-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.service-media {
+  max-width: 280px; /* 大きすぎると感じるときは 240px〜320px で調整 */
+  aspect-ratio: 16 / 9;
+  max-height: 132px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
-  aspect-ratio: 16 / 9;
-  max-height: 132px; /* 150pxより少し抑えてカード内の圧迫感を減らす */
 }
 
-.service-thumb {
+.service-card .service-thumb {
   display: block;
   width: 100%;
   height: 100%;
@@ -975,7 +848,7 @@ a {
   object-position: center 20%;
 }
 
-.card-actions {
+.service-card .card-actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -983,7 +856,8 @@ a {
 }
 
 @media (min-width: 768px) {
-  .service-media {
+  .service-card .service-media {
+    max-width: 320px;
     max-height: 156px;
   }
 }
