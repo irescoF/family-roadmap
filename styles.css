@@ -916,19 +916,29 @@ a {
   cursor: pointer;
 }
 
-/* 先おやミニバナー：拡大前（通常時）のサイズを固定 */
+
+/* 先おやミニバナー：拡大前（通常時）はカード内に収める */
+.service-card .banner-zoom-trigger,
 .banner-zoom-trigger:has(.sakioya-mini-banner) {
-  display: inline-block;
-  width: auto;
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
 }
 
-.sakioya-mini-banner {
+.sakioya-mini-banner,
+.service-card .sakioya-mini-banner {
   display: block;
-  width: auto !important;
-  max-width: 360px !important;
+  width: 100% !important;
+  max-width: 240px !important;
   height: auto !important;
-  max-height: 140px !important;
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
+  max-height: 116px !important;
+  object-fit: cover;
+  object-position: center 20%;
   border-radius: 12px;
 }
