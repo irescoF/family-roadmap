@@ -61,3 +61,48 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderLatestNews(FALLBACK_NEWS);
   }
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const lightbox = document.getElementById("image-lightbox");
+  if (!lightbox) return;
+
+  const lightboxImg = lightbox.querySelector(".lightbox-img");
+  const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+  const closeBtn = lightbox.querySelector(".lightbox-close");
+
+  const openLightbox = (src, alt, caption) => {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || caption || "拡大画像";
+    lightboxCaption.textContent = caption || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+    document.body.style.overflow = "";
+  };
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".banner-zoom-trigger");
+    if (trigger) {
+      const img = trigger.querySelector("img");
+      const fullSrc = trigger.dataset.fullSrc || (img && img.currentSrc) || (img && img.getAttribute("src"));
+      if (!fullSrc) return;
+      openLightbox(fullSrc, img ? img.alt : "", trigger.dataset.caption || "");
+      return;
+    }
+
+    if (e.target === lightbox || e.target.closest(".lightbox-close")) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) {
+      closeLightbox();
+    }
+  });
+});
