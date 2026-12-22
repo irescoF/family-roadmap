@@ -915,3 +915,20 @@ a {
   background: rgba(0, 0, 0, 0.55);
   cursor: pointer;
 }
+
+/* 先おやミニバナー：拡大前（通常時）のサイズを固定 */
+.banner-zoom-trigger:has(.sakioya-mini-banner) {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+}
+
+.sakioya-mini-banner {
+  display: block;
+  width: auto !important;
+  max-width: 360px !important;
+  height: auto !important;
+  max-height: 140px !important;
+  object-fit: contain;
+  border-radius: 12px;
+}
