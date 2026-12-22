@@ -119,14 +119,24 @@
         </p>
         <a href="./board.html" class="card-link">掲示板ページを見る →</a>
       </article>
-
+          
 <article id="sakioya" class="service-card service-card-highlight service-card--community">
   <span class="service-num">04</span>
   <h3>先おや（#先ゆくおやつ）</h3>
-  
-  <div class="service-media">
-    <img src="./Gemini_Generated_Image_a12c42288997f643.jpeg" alt="ちょっと先ゆく！高学年ママのフライングおやつ会 バナー" class="service-thumb" loading="lazy">
-  </div>
+
+<button
+  type="button"
+  class="banner-zoom-trigger"
+  data-full-src="./Gemini_Generated_Image_a12c42288997f643.jpeg"
+  data-caption="先おや（#先ゆくおやつ）案内バナー"
+  aria-label="先おやのミニバナーを拡大表示"
+>
+  <img
+    src="./Gemini_Generated_Image_a12c42288997f643.jpeg"
+    alt="先おや（#先ゆくおやつ）案内ミニバナー"
+    class="sakioya-mini-banner"
+  />
+</button>
   
   <p>
     おやつをつまみながら、ちょっと先のヒントを気軽にシェアする会です（パパも歓迎！）。
@@ -275,5 +285,12 @@
   </footer>
 
   <script src="main.js"></script>
+  <div id="image-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="画像拡大表示">
+  <button type="button" class="lightbox-close" aria-label="閉じる">×</button>
+  <figure class="lightbox-figure">
+    <img src="" alt="" class="lightbox-img" />
+    <figcaption class="lightbox-caption"></figcaption>
+  </figure>
+</div>
 </body>
 </html>
