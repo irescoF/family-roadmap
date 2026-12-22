@@ -21,7 +21,7 @@
     "category": "予告",
     "title": "【テスト①】放課後子ども教室「ワタシのコトバ探究教室」予告",
     "summary": "②より前に追加された記事です。履歴ページでは①・②の両方が並んでいるか確認します。",
-    "url": "news-archive.html"
+    "url": "./watashi-no-kotoba-yokoku.jpeg"
   },
   {
     "id": "news-2026-12-eiken",
@@ -29,6 +29,6 @@
     "category": "イベント",
     "title": "小学生のための「英検®デビュー」親子体験会を開催します",
     "summary": "親子でワクワク体験しながら、英語や学びの最初のハードルをゆるく下げられる体験イベントのご案内です。",
-    "url": "news-archive.html"
+    "url": "./eiken-chirashi2.png"
   }
 ]
